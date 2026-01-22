@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OG 이미지 생성기</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f0f0f0;
+    }
+    canvas {
+      border: 2px solid #333;
+      margin: 20px 0;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #42b983;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #359268;
+    }
+    .info {
+      margin-top: 20px;
+      text-align: center;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>OG 이미지 생성기</h1>
+  <canvas id="canvas" width="1200" height="630"></canvas>
+  <button onclick="downloadImage()">main.png 다운로드</button>
+  <div class="info">
+    <p>다운로드한 이미지를 <strong>public</strong> 폴더에 저장하세요.</p>
+  </div>
+
+  <script>
+    // Canvas 설정
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    // 배경색
+    ctx.fillStyle = '#2c3e50';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // "Main" 텍스트 그리기
+    ctx.fillStyle = '#42b983';
+    ctx.font = 'bold 200px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Main', canvas.width / 2, canvas.height / 2);
+
+    // 이미지 다운로드 함수
+    function downloadImage() {
+      const link = document.createElement('a');
+      link.download = 'main.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // 페이지 로드 시 자동 다운로드 (선택사항)
+    // window.onload = downloadImage;
+  </script>
+</body>
+</html>
