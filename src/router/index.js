@@ -7,8 +7,8 @@ const meta = {
   title: '메인',
   ogTitle: '메인',
   ogDescription: 'Vue.js 3를 활용한 샘플 웹프로젝트',
-  ogUrl: 'https://leeyt71.github.io/og-test/',
-  ogImage: 'https://leeyt71.github.io/og-test/main.png'
+  ogUrl: 'http://youngtaek.com',
+  ogImage: 'http://youngtaek.com/main.png'
 }
 // 라우트 정의 (메타 정보 포함)
 const routes = [
@@ -28,8 +28,8 @@ const routes = [
       title: 'BM',
       ogTitle: 'BM',
       ogDescription: 'Vue.js 3를 활용한 샘플 웹프로젝트 - BM 페이지',
-      ogUrl: 'https://leeyt71.github.io/og-test/bm',
-      ogImage: 'https://leeyt71.github.io/og-test/bm.png'
+      ogUrl: 'http://youngtaek.com/bm',
+      ogImage: 'http://youngtaek.com/bm.png'
     }
   },
   {
@@ -58,7 +58,7 @@ function updateMetaTags(meta) {
     { property: 'og:type', content: 'website' },
     { property: 'og:title', content: meta.ogTitle || meta.title || '샘플 웹프로젝트' },
     { property: 'og:description', content: meta.ogDescription || 'Vue.js 3를 활용한 샘플 웹프로젝트' },
-    { property: 'og:url', content: meta.ogUrl || 'https://leeyt71.github.io/og-test/' },
+    { property: 'og:url', content: meta.ogUrl || 'http://youngtaek.com' },
     { property: 'og:site_name', content: 'OG Test' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: meta.ogTitle || meta.title || '샘플 웹프로젝트' },
