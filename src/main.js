@@ -1,8 +1,14 @@
-import { createApp } from 'vue'
+import { ViteSSG } from 'vite-ssg'
+import { createUnhead } from '@unhead/vue'
 import App from './App.vue'
-import router from './router'
+import { routes } from './router'
 
-const app = createApp(App)
-
-app.use(router)
-app.mount('#app')
+export const createApp = ViteSSG(
+  App,
+  { routes },
+  ({ app }) => {
+    // unhead 플러그인 설치
+    const head = createUnhead()
+    app.use(head)
+  }
+)

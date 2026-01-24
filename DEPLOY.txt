@@ -1,0 +1,59 @@
+Nginx 배포 가이드
+==================
+
+최근 변경사항
+------------
+- 메타 태그 공통 함수 적용 (src/composables/usePageMeta.js)
+- BM 페이지에 Home, About 네비게이션 버튼 추가
+- Vite @ 별칭 설정 추가 (vite.config.js)
+
+1. 빌드 실행
+   npm run build
+
+2. dist 폴더의 모든 파일을 서버에 업로드
+   - index.html (메인 페이지)
+   - bm.html (BM 페이지)
+   - ssr-manifest.json
+   - assets/ 폴더
+
+   참고: About 페이지는 별도 HTML 생성하지 않음 (클라이언트 사이드 라우팅)
+
+3. Nginx 설정
+   nginx.conf 파일을 참고하여 Nginx 설정 수정:
+   
+   a) root 경로를 dist 파일이 업로드된 실제 경로로 변경
+      예: root /var/www/html;
+   
+   b) server_name을 실제 도메인으로 변경
+      예: server_name example.com;
+   
+   c) 설정 파일 위치
+      - Ubuntu/Debian: /etc/nginx/sites-available/default
+      - CentOS/RHEL: /etc/nginx/conf.d/default.conf
+
+4. Nginx 설정 테스트 및 재시작
+   sudo nginx -t
+   sudo systemctl reload nginx
+
+5. 동작 확인
+   브라우저에서 접속하여 다음 확인:
+   - 메인 페이지: http://your-domain.com/
+   - BM 페이지: http://your-domain.com/bm
+     → BM 페이지에서 Home, About 버튼으로 페이지 이동 가능
+   - About 페이지: 메인 페이지에서 클라이언트 사이드 라우팅으로 접근
+
+6. OG 태그 확인
+   각 페이지의 소스 보기(Ctrl+U)에서 <head> 태그 내부에
+   og:title, og:description, og:image 등이 포함되어 있는지 확인
+
+7. 크롤러 테스트
+   - Facebook: https://developers.facebook.com/tools/debug/
+   - Twitter: https://cards-dev.twitter.com/validator
+   - Kakao: https://developers.kakao.com/tool/debugger/sharing
+
+주의사항
+--------
+- vite.config.js의 base 설정이 '/'로 되어 있는지 확인
+- 정적 파일(assets/)이 올바르게 업로드되었는지 확인
+- Nginx 오류 로그: /var/log/nginx/error.log
+- Nginx 접근 로그: /var/log/nginx/access.log

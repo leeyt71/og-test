@@ -4,10 +4,16 @@
   </div>
 </template>
 
-<script>
-export default {
-  name: 'Home'
-}
+<script setup>
+import { usePageMeta } from '@/composables/usePageMeta'
+
+// 메타 태그 설정
+usePageMeta({
+  title: '메인',
+  description: 'Vue.js 3를 활용한 샘플 웹프로젝트',
+  url: 'http://youngtaek.com/',
+  image: 'http://youngtaek.com/main.png'
+})
 </script>
 
 <style scoped>
