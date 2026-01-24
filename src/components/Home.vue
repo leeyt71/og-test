@@ -1,6 +1,6 @@
 <template>
   <div class="page">
-    <h1>Home</h1>
+    <h1>Home(홈)</h1>
   </div>
 </template>
 
