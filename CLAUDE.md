@@ -44,3 +44,7 @@
 - export로 createApp 함수 내보내기
 - **빌드 시 각 라우트를 정적 HTML로 프리렌더링하여 OG 태그가 포함된 HTML 생성**
 - 참고) package.json의 빌드스크립트 : "build": "vite-ssg build"
+
+## 참고) 라이브러리 파일 압축해지
+tar -xzf unhead.tar -C node_modules/     
+tar -xzf vite-ssg.tar -C node_modules/
